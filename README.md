@@ -1,19 +1,57 @@
-Plateforme web permettant aux utilisateurs d’échanger des pièces de LEGO entre eux.
-Fonctionnalités
-- Publication de pièces
-- Recherche de briques
-- Gestion des utilisateurs
-- Système d’échange
-- 🛠️ Technologies
-- Node.js
-- Express
-- SQLite
+# Échange de briques LEGO
 
+Application web qui permet aux membres d'échanger des pièces LEGO entre eux : chacun publie les briques dont il n'a plus besoin et propose des échanges pour obtenir celles qui lui manquent.
 
+![Accueil](docs/captures/accueil.png)
 
-![image alt](https://github.com/Ibrahime22/Echange_briques/blob/225d7940b5ccd53e1638035df8e0ed075e42cc98/accueil.png)
-![image alt](https://github.com/Ibrahime22/Echange_briques/blob/c3afda7ff9493a16cba4cf5d185e609129f97d5d/Echanges.png)
-![image alt](https://github.com/Ibrahime22/Echange_briques/blob/de04803871c88948f6beced5fe06941710e1947c/creer%20echange.png)
-![image  alt](https://github.com/Ibrahime22/Echange_briques/blob/62a10c62c2886966db3993484699ed5c636019c0/creerechange.png)
-![image alt](https://github.com/Ibrahime22/Echange_briques/blob/e6c0bf1574be2d04cc31bf907dfee8da55ba93b3/apropos.png)
-![image alt](https://github.com/Ibrahime22/Echange_briques/blob/8883e04fd1828e0757e846b73fd2515c769e7f92/confiden.png)
+## Fonctionnalités
+
+- Catalogue de briques (couleur, forme, valeur) avec images
+- Création d'un échange : choix des briques et des quantités
+- Liste de tous les échanges et page de détail de chaque échange
+- « Mes échanges » : suivi et suppression de ses propres échanges
+- Sécurité des en-têtes HTTP (Helmet), compression et CORS
+- Pages « À propos » et « Confidentialité »
+
+| Échanges | Créer un échange |
+|---|---|
+| ![Échanges](docs/captures/echanges.png) | ![Créer un échange](docs/captures/creer-echange.png) |
+| **Détail d'un échange** | **À propos** |
+| ![Détail](docs/captures/voir-echange.png) | ![À propos](docs/captures/a-propos.png) |
+
+## Technologies
+
+| Partie | Technologies |
+|---|---|
+| Serveur | Node.js, Express |
+| Vues | Handlebars (express-handlebars), CSS |
+| Base de données | SQLite (sqlite, sqlite3) |
+| Sécurité | Helmet, CORS |
+| Divers | compression, dotenv, nodemon |
+
+## Démarrer
+
+```bash
+npm install
+cp .env.example .env
+npm run dev        # ou : npm start
+```
+
+Puis ouvrir http://localhost:5000.
+
+Au premier lancement, la base `lego_exchange_app.db` est créée automatiquement avec des briques et des utilisateurs de démonstration.
+
+## Structure
+
+```
+config/db.js        Création de la base et données de démonstration
+model/exchange.js   Accès aux données des échanges
+server.js           Serveur Express et routes
+validations.js      Validation des formulaires
+views/              Pages Handlebars
+public/             CSS et images des briques
+```
+
+## Auteur
+
+**Ibrahima Diallo** · [GitHub](https://github.com/Ibrahime22) · [LinkedIn](https://www.linkedin.com/in/ibrahima-diallo-31b52b160)
