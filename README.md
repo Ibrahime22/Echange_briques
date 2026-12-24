@@ -1,5 +1,7 @@
 # Échange de briques LEGO
 
+**Français** · [English](README.en.md)
+
 Application web qui permet aux membres d'échanger des pièces LEGO entre eux : chacun publie les briques dont il n'a plus besoin et propose des échanges pour obtenir celles qui lui manquent.
 
 ![Accueil](docs/captures/accueil.png)
@@ -51,6 +53,10 @@ validations.js      Validation des formulaires
 views/              Pages Handlebars
 public/             CSS et images des briques
 ```
+
+## Licence
+
+[MIT](LICENSE)
 
 ## Auteur
 
